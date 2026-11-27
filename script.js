@@ -14,9 +14,9 @@ function render(){const q=$('#q').value.trim().toLowerCase(),[arr,txt]=lst[tab];
  l.sort($('#ord').value==='nota'?(a,b)=>(b[0].r??b[0].c)-(a[0].r??a[0].c):(a,b)=>a[0].n.localeCompare(b[0].n,'pt'));
  $('#res').innerHTML=l.length?l.map(([x,i])=>mk(tab,x,i)).join(''):'<p class="lead">Nenhum resultado encontrado. Tente outro termo.</p>';
  $('#res').setAttribute('aria-labelledby','tab-'+tab)}
-$$('[role=tab]').forEach(b=>{b.onclick=()=>sel(b);b.onkeydown=e=>{const t=$$('[role=tab]'),i=t.indexOf(b);
+$$('#explorar [role=tab]').forEach(b=>{b.onclick=()=>sel(b);b.onkeydown=e=>{const t=$$('#explorar [role=tab]'),i=t.indexOf(b);
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];sel(n);n.focus()}}});
-function sel(b){tab=b.dataset.t;$$('[role=tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});render()}
+function sel(b){tab=b.dataset.t;$$('#explorar [role=tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});render()}
 $('#q').oninput=render;$('#ord').onchange=render;render();
 /* Carrossel */
 let cur=0;const S=albuns.slice(0,4);
@@ -75,3 +75,17 @@ function diario(){const e=Object.entries(av),n=e.filter(([,r])=>r.n),f=e.filter(
  $('#dlist').innerHTML=e.length?'<ul>'+e.map(([id,r])=>{const[k,nm]=id.split(':');return `<li><strong>${nm}</strong><span class="tag">${TIPO[k]}</span>${r.n?`<span class="stars">${'★'.repeat(r.n)}${'☆'.repeat(5-r.n)} ${r.n}/5</span>`:''}${r.f?'<span class="stars" aria-label="Favorito">♥ Favorito</span>':''}</li>`}).join('')+'</ul>':'<p class="lead">Seu diário está vazio. Abra um item em “Explorar” e dê sua primeira nota.</p>'}
 $('#limpar').onclick=()=>{av={};save('ecoa-av','{}');diario()};
 $('#tema2').onclick=()=>$('#tema').click();diario();
+/* Cadastro: abas Entrar / Criar conta */
+function auth(id){['fl','fcad'].forEach(f=>$('#'+f).hidden=f!==id);
+ $$('#login [role=tab]').forEach(t=>{const on=t.dataset.a===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1})}
+$$('#login [role=tab]').forEach(t=>{t.onclick=()=>auth(t.dataset.a);
+ t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=$$('#login [role=tab]').find(x=>x!==t);auth(o.dataset.a);o.focus()}}});
+$('#hero-cad').onclick=()=>auth('fcad');
+$('#vs').onchange=e=>['#rp','#rc'].forEach(s=>$(s).type=e.target.checked?'text':'password');
+$('#fcad').onsubmit=e=>{e.preventDefault();$('#ok-r').textContent='';
+ const a=chk('rn',$('#rn').value.trim().length>=2,'Informe seu nome.'),
+ b=chk('re',em($('#re').value),'Informe um e-mail válido.'),
+ p=chk('rp',$('#rp').value.length>=8,'A senha deve ter ao menos 8 caracteres.'),
+ d=chk('rc',$('#rc').value!==''&&$('#rc').value===$('#rp').value,'As senhas não coincidem.'),
+ t=chk('rt',$('#rt').checked,'É preciso aceitar os termos para continuar.');
+ if(a&&b&&p&&d&&t){e.target.reset();auth('fl');$('#ok-l').textContent='✔ Conta criada com sucesso (demonstração). Agora é só entrar.'}};
