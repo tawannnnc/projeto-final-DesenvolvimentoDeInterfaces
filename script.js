@@ -95,7 +95,7 @@ $('#svr').onclick=()=>{upd(r=>r.t=$('#rv').value.trim());$('#sn').textContent=$(
 function stats(e){const d=[0,0,0,0,0,0];e.forEach(([,r])=>{if(r.n)d[r.n]++});const mx=Math.max(1,...d),gc={};
  e.forEach(([id])=>{const[k,nm]=id.split(':'),al=albuns.find(a=>a.n===nm),g=k==='artistas'?(artistas.find(x=>x.n===nm)||{}).g:k==='albuns'?(artistas.find(x=>al&&x.n===al.a)||{}).g:nm;if(g)gc[g]=(gc[g]||0)+1});
  const top=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,3);
- $('#dstats').innerHTML=e.length?'<h3>Distribuição das suas notas</h3><ul class="bars">'+[5,4,3,2,1].map(n=>`<li><span>${n}★</span><div class="bar"><i style="width:${d[n]/mx*100}%"></i></div><b>${d[n]}</b></li>`).join('')+'</ul><h3>Gêneros mais presentes</h3><p>'+(top.length?top.map(([g,n])=>`<span class="tag">${g} · ${n}</span>`).join(' '):'Ainda sem dados.')+'</p>':''}
+ $('#dstats').innerHTML=e.length?'<h3>Distribuição das suas notas</h3><ul class="bars">'+[5,4,3,2,1].map(n=>`<li><span>${n}★</span><div class="gbar"><i style="width:${d[n]/mx*100}%"></i></div><b>${d[n]}</b></li>`).join('')+'</ul><h3>Gêneros mais presentes</h3><p>'+(top.length?top.map(([g,n])=>`<span class="tag">${g} · ${n}</span>`).join(' '):'Ainda sem dados.')+'</p>':''}
 let ac=null,tm=null,pr=null;
 function stopP(){clearTimeout(tm);clearInterval(pr);if(ac){ac.close();ac=null}$('#play').textContent='▶ Ouvir prévia';$('#play').setAttribute('aria-pressed',false);$('#pg').value=0}
 function playP(name){stopP();const A=window.AudioContext||window.webkitAudioContext;if(!A){$('#pt').textContent='Áudio não suportado neste navegador.';return}
