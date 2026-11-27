@@ -38,8 +38,8 @@ $('#fl').onsubmit=e=>{e.preventDefault();$('#ok-l').textContent='';
 /* Acessibilidade */
 let fs=100;const root=document.documentElement;
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-function setTheme(t){if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
- $('#tema').setAttribute('aria-pressed',t==='light');save('ecoa-tema',t)}
+function setTheme(t){if(t==='light'||t==='contrast')root.setAttribute('data-theme',t);else root.removeAttribute('data-theme');
+ $('#tema').setAttribute('aria-pressed',t==='light');$('#hc').setAttribute('aria-pressed',t==='contrast');save('ecoa-tema',t)}
 function setFs(v){fs=Math.min(150,Math.max(80,v));root.style.fontSize=fs+'%';save('ecoa-fs',fs);$('#st').textContent='Tamanho da fonte: '+fs+'%'}
 function setCalm(on){document.body.classList.toggle('calm',on);$('#calm').setAttribute('aria-pressed',on);save('ecoa-calm',on?'1':'0')}
 $('#tema').onclick=()=>{setTheme(root.getAttribute('data-theme')==='light'?'dark':'light');$('#st').textContent='Tema: '+(root.getAttribute('data-theme')==='light'?'claro':'escuro')};
@@ -59,20 +59,20 @@ function openD(k,i){const x=DB[k][i];cd={k,id:k+':'+x.n};
  if(k==='artistas'){sub=x.g;body=bio[x.n];list='<h4>Álbuns</h4>'+li(albuns.filter(a=>a.a===x.n).map(a=>`${a.n} (${a.y})`))}
  else if(k==='albuns'){sub=x.a+' · '+x.y;body='Nota média da comunidade: '+x.r.toFixed(1).replace('.',',')+'/5.';list='<h4>Faixas</h4><ol>'+faixas[x.n].map(f=>`<li>${f}</li>`).join('')+'</ol>'}
  else{sub=x.c+' artistas';body=x.d;list='<h4>Artistas</h4>'+li(artistas.filter(a=>a.g===x.n).map(a=>a.n))}
- $('#ds').textContent=sub;$('#db').textContent=body;$('#dl').innerHTML=list;$('#dr').hidden=k==='generos';paint();dlg.showModal()}
+ $('#ds').textContent=sub;$('#rv').value=(av[cd.id]||{}).t||'';$('#db').textContent=body;$('#dl').innerHTML=list;$('#dr').hidden=k==='generos';$('#pl').hidden=k==='generos';$('#pt').textContent='Prévia gerada pelo navegador (música fictícia).';paint();dlg.showModal()}
 function paint(){const r=av[cd.id]||{};
  $$('#stars button').forEach((b,n)=>b.setAttribute('aria-pressed',n<(r.n||0)));
  $('#sn').textContent=r.n?'Sua nota: '+r.n+'/5':'Você ainda não avaliou.';
  $('#fav').setAttribute('aria-pressed',!!r.f);$('#fav').textContent=r.f?'♥ Favorito':'♡ Favoritar'}
-function upd(f){const r=av[cd.id]=av[cd.id]||{};f(r);if(!r.n&&!r.f)delete av[cd.id];save('ecoa-av',JSON.stringify(av));paint();diario()}
+function upd(f){const r=av[cd.id]=av[cd.id]||{};f(r);if(!r.n&&!r.f&&!r.t)delete av[cd.id];save('ecoa-av',JSON.stringify(av));paint();diario()}
 $$('#stars button').forEach((b,n)=>b.onclick=()=>upd(r=>r.n=r.n===n+1?0:n+1));
 $('#fav').onclick=()=>upd(r=>r.f=!r.f);$('#cls').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)openD(b.dataset.k,+b.dataset.i)});
-function diario(){const e=Object.entries(av),n=e.filter(([,r])=>r.n),f=e.filter(([,r])=>r.f);
+function diario(){const e=Object.entries(av);stats(e);const n=e.filter(([,r])=>r.n),f=e.filter(([,r])=>r.f);
  $('#d-av').textContent=n.length;$('#d-fv').textContent=f.length;
  $('#d-md').textContent=n.length?(n.reduce((s,[,r])=>s+r.n,0)/n.length).toFixed(1).replace('.',','):'–';
- $('#dlist').innerHTML=e.length?'<ul>'+e.map(([id,r])=>{const[k,nm]=id.split(':');return `<li><strong>${nm}</strong><span class="tag">${TIPO[k]}</span>${r.n?`<span class="stars">${'★'.repeat(r.n)}${'☆'.repeat(5-r.n)} ${r.n}/5</span>`:''}${r.f?'<span class="stars" aria-label="Favorito">♥ Favorito</span>':''}</li>`}).join('')+'</ul>':'<p class="lead">Seu diário está vazio. Abra um item em “Explorar” e dê sua primeira nota.</p>'}
+ $('#dlist').innerHTML=e.length?'<ul>'+e.map(([id,r])=>{const[k,nm]=id.split(':');return `<li><strong>${nm}</strong><span class="tag">${TIPO[k]}</span>${r.n?`<span class="stars">${'★'.repeat(r.n)}${'☆'.repeat(5-r.n)} ${r.n}/5</span>`:''}${r.f?'<span class="stars" aria-label="Favorito">♥ Favorito</span>':''}${r.t?`<p class="rv">“${esc(r.t)}”</p>`:''}</li>`}).join('')+'</ul>':'<p class="lead">Seu diário está vazio. Abra um item em “Explorar” e dê sua primeira nota.</p>'}
 $('#limpar').onclick=()=>{av={};save('ecoa-av','{}');diario()};
 $('#tema2').onclick=()=>$('#tema').click();diario();
 /* Cadastro: abas Entrar / Criar conta */
@@ -89,3 +89,25 @@ $('#fcad').onsubmit=e=>{e.preventDefault();$('#ok-r').textContent='';
  d=chk('rc',$('#rc').value!==''&&$('#rc').value===$('#rp').value,'As senhas não coincidem.'),
  t=chk('rt',$('#rt').checked,'É preciso aceitar os termos para continuar.');
  if(a&&b&&p&&d&&t){e.target.reset();auth('fl');$('#ok-l').textContent='✔ Conta criada com sucesso (demonstração). Agora é só entrar.'}};
+/* Resenhas, estatísticas, prévia sonora e alto contraste */
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+$('#svr').onclick=()=>{upd(r=>r.t=$('#rv').value.trim());$('#sn').textContent=$('#rv').value.trim()?'Resenha salva.':'Resenha removida.'};
+function stats(e){const d=[0,0,0,0,0,0];e.forEach(([,r])=>{if(r.n)d[r.n]++});const mx=Math.max(1,...d),gc={};
+ e.forEach(([id])=>{const[k,nm]=id.split(':'),al=albuns.find(a=>a.n===nm),g=k==='artistas'?(artistas.find(x=>x.n===nm)||{}).g:k==='albuns'?(artistas.find(x=>al&&x.n===al.a)||{}).g:nm;if(g)gc[g]=(gc[g]||0)+1});
+ const top=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('#dstats').innerHTML=e.length?'<h3>Distribuição das suas notas</h3><ul class="bars">'+[5,4,3,2,1].map(n=>`<li><span>${n}★</span><div class="bar"><i style="width:${d[n]/mx*100}%"></i></div><b>${d[n]}</b></li>`).join('')+'</ul><h3>Gêneros mais presentes</h3><p>'+(top.length?top.map(([g,n])=>`<span class="tag">${g} · ${n}</span>`).join(' '):'Ainda sem dados.')+'</p>':''}
+let ac=null,tm=null,pr=null;
+function stopP(){clearTimeout(tm);clearInterval(pr);if(ac){ac.close();ac=null}$('#play').textContent='▶ Ouvir prévia';$('#play').setAttribute('aria-pressed',false);$('#pg').value=0}
+function playP(name){stopP();const A=window.AudioContext||window.webkitAudioContext;if(!A){$('#pt').textContent='Áudio não suportado neste navegador.';return}
+ ac=new A();let s=0;for(const ch of name)s=(s*31+ch.charCodeAt(0))%9973;
+ const sc=[0,2,4,7,9,12,14,16],base=196*Math.pow(2,(s%5)/12),dur=60/(72+s%40)/2,N=16,t0=ac.currentTime+.05;
+ for(let i=0;i<N;i++){s=(s*1664525+1013904223)%4294967296;const t=t0+i*dur,o=ac.createOscillator(),g=ac.createGain();
+  o.type=i%4===0?'triangle':'sine';o.frequency.value=base*Math.pow(2,sc[s%8]/12);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+dur*.95);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur)}
+ const T=N*dur,st=Date.now();$('#play').textContent='⏸ Pausar';$('#play').setAttribute('aria-pressed',true);
+ pr=setInterval(()=>{$('#pg').value=Math.min(100,(Date.now()-st)/1000/T*100)},100);tm=setTimeout(stopP,T*1000+200)}
+$('#play').onclick=()=>{ac?stopP():playP(cd.id)};dlg.addEventListener('close',stopP);
+let prevT='dark';
+$('#hc').onclick=()=>{const on=root.getAttribute('data-theme')==='contrast';if(!on)prevT=root.getAttribute('data-theme')==='light'?'light':'dark';
+ setTheme(on?prevT:'contrast');$('#st').textContent=on?'Alto contraste desativado.':'Alto contraste ativado.'};

@@ -77,3 +77,13 @@ dialog h4{margin:1rem 0 .3rem}dialog ul,dialog ol{margin:.2rem 0;padding-left:1.
 .hint{color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
 label.chk{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin:.7rem 0 .2rem;cursor:pointer}
 input[type=checkbox]{width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem;accent-color:var(--primary)}
+[hidden]{display:none!important}
+[data-theme=contrast]{--bg:#000;--surface:#000;--text:#FFF;--muted:#E6E6E6;--primary:#C4B5FD;--accent:#FFA6D5;--teal:#5EEAD4;--border:#FFF;--btn:#000;--focus:#FFE600}
+[data-theme=contrast] .slide{background:#000!important;border:2px solid #fff;text-shadow:none}
+[data-theme=contrast] .cover{background:#000!important;border-bottom:2px solid #fff;text-shadow:none}
+#dlist .rv{flex-basis:100%;margin:.2rem 0 0;color:var(--muted);font-style:italic}
+#dstats h3{margin:1.2rem 0 .4rem}
+.bars{list-style:none;padding:0;margin:0;max-width:520px}.bars li{display:flex;align-items:center;gap:.6rem;margin:.3rem 0}.bars span{width:2.4rem}
+.bar{flex:1;height:14px;background:var(--bg);border:1px solid var(--border);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.bars b{width:1.6rem;text-align:right}
+#pl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+progress{flex:1;min-width:120px;height:14px;accent-color:var(--accent)}

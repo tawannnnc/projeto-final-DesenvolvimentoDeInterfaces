@@ -50,7 +50,7 @@
 <section id="diario" aria-labelledby="t-di">
 <h2 id="t-di">Meu diário musical</h2><p class="lead">Suas avaliações e favoritos ficam salvos neste navegador. Abra um item em “Explorar” para avaliar.</p>
 <div class="info"><div class="card stat"><b id="d-av">0</b>avaliações</div><div class="card stat"><b id="d-md">–</b>nota média</div><div class="card stat"><b id="d-fv">0</b>favoritos</div></div>
-<div id="dlist" aria-live="polite"></div><p><button class="btn ghost sm" id="limpar" type="button">Limpar diário</button></p>
+<div id="dstats"></div><div id="dlist" aria-live="polite"></div><p><button class="btn ghost sm" id="limpar" type="button">Limpar diário</button></p>
 </section>
 
 <section id="como" aria-labelledby="t-como">
@@ -107,14 +107,17 @@
 <button class="btn ghost" id="fm" aria-label="Diminuir fonte">A−</button>
 <button class="btn ghost" id="fr" aria-label="Fonte padrão">A</button>
 <button class="btn ghost" id="fp" aria-label="Aumentar fonte">A+</button>
-<button class="btn ghost" id="calm" aria-pressed="false">Reduzir animações</button></div>
+<button class="btn ghost" id="calm" aria-pressed="false">Reduzir animações</button>
+<button class="btn ghost" id="hc" type="button" aria-pressed="false">Alto contraste</button></div>
 <p id="st" class="ok" role="status"></p>
 </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div class="cover mini" id="dc" aria-hidden="true"></div><div><h3 id="dt"></h3><p id="ds" class="lead"></p></div></div>
 <p id="db"></p><div id="dl"></div>
-<div id="dr"><h4>Sua avaliação</h4><div class="rate" id="stars" role="group" aria-label="Dar nota de 1 a 5"><button type="button" aria-label="1 estrela" aria-pressed="false">★</button><button type="button" aria-label="2 estrelas" aria-pressed="false">★</button><button type="button" aria-label="3 estrelas" aria-pressed="false">★</button><button type="button" aria-label="4 estrelas" aria-pressed="false">★</button><button type="button" aria-label="5 estrelas" aria-pressed="false">★</button></div><p id="sn" role="status"></p></div>
+<div id="dr"><h4>Sua avaliação</h4><div class="rate" id="stars" role="group" aria-label="Dar nota de 1 a 5"><button type="button" aria-label="1 estrela" aria-pressed="false">★</button><button type="button" aria-label="2 estrelas" aria-pressed="false">★</button><button type="button" aria-label="3 estrelas" aria-pressed="false">★</button><button type="button" aria-label="4 estrelas" aria-pressed="false">★</button><button type="button" aria-label="5 estrelas" aria-pressed="false">★</button></div><p id="sn" role="status"></p>
+<label for="rv">Sua resenha (opcional)</label><textarea id="rv" rows="3" maxlength="280"></textarea><p class="hint">Até 280 caracteres.</p><button class="btn sm" id="svr" type="button">Salvar resenha</button></div>
+<div id="pl"><button class="btn sm" id="play" type="button" aria-pressed="false">▶ Ouvir prévia</button><progress id="pg" value="0" max="100" aria-label="Progresso da prévia"></progress><span id="pt" class="hint"></span></div>
 <div class="acts"><button class="btn alt" id="fav" type="button" aria-pressed="false">♡ Favoritar</button><button class="btn ghost" id="cls" type="button">Fechar</button></div></dialog>
 <a class="top" href="#inicio" aria-label="Voltar ao topo">↑</a>
 <footer><div class="in">
