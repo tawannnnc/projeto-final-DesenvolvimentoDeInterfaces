@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecoa – Descubra, avalie e registre sua música</title>
+<style>
+:root{--bg:#0F0D1A;--surface:#1B1830;--text:#F3F0FF;--muted:#B4AECB;--primary:#A78BFA;--accent:#F472B6;--teal:#2DD4BF;--border:#8A83A6;--btn:#0F0D1A;--focus:#2DD4BF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=light]{--bg:#FAF7F2;--surface:#FFFFFF;--text:#1F1A2E;--muted:#5A5470;--primary:#5B21B6;--accent:#BE185D;--teal:#0F766E;--border:#7A7390;--btn:#FFFFFF;--focus:#5B21B6}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+body.calm *{transition:none!important;scroll-behavior:auto!important}
+a{color:var(--primary);text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--primary);color:var(--btn);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--border)}
+.bar{max-width:1100px;margin:auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.4rem;color:var(--text);text-decoration:none}.logo span{color:var(--accent)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+nav a{color:var(--text);padding:.3rem .2rem;display:inline-block}
+nav a:hover{color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:0 1rem}
+section{padding:2.5rem 0}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:.2em 0}
+h2{font-size:1.7rem;margin:0 0 .3rem}h3{margin:.2rem 0}
+.lead{color:var(--muted);max-width:60ch;font-size:1.1rem}
+.hero{display:grid;gap:1.5rem;align-items:center;grid-template-columns:1.2fr .8fr}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.vinyl{aspect-ratio:1;max-width:320px;width:100%;margin:auto;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 12%,var(--bg) 12.5% 15%,transparent 15.5%),repeating-radial-gradient(circle,#0F0D1A 0 3px,#241f3d 4px 6px);border:3px solid var(--border);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-block;background:var(--primary);color:var(--btn);border:0;border-radius:8px;padding:.7rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--accent)}.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--border)}
+.btn:hover{filter:brightness(1.1)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.card .body{padding:.8rem 1rem 1rem}.card p{margin:.2rem 0;color:var(--muted)}
+.cover{aspect-ratio:1;display:grid;place-items:center;font-size:3rem;color:#fff;text-shadow:0 2px 8px #0008}
+.tag{display:inline-block;border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:0 .6rem;font-size:.85rem}
+.stars{color:var(--accent);font-weight:700}
+.info{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.info .card{padding:1.2rem}.info .ico{font-size:2rem}
+.car{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.slide{display:none;min-height:260px;padding:2rem;color:#fff;align-content:end;text-shadow:0 2px 10px #000a}
+.slide.on{display:grid}.slide h3{font-size:1.8rem;margin:0}.slide p{margin:.2rem 0 0}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 1rem;flex-wrap:wrap}
+.dots{display:flex;gap:.4rem}.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--accent);border-color:var(--accent)}
+[role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 .6rem}
+[role=tab]{font:inherit;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--primary);color:var(--btn);border-color:var(--primary);font-weight:700}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+input,select,textarea{width:100%;font:inherit;background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:8px;padding:.6rem .8rem}
+form{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;max-width:560px}
+.err{color:var(--accent);font-size:.9rem;min-height:1.2em;margin:.2rem 0 0}
+.ok{color:var(--teal);font-weight:700;margin-top:.8rem}
+.two{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.acc{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+footer{background:var(--surface);border-top:1px solid var(--border);margin-top:2rem}
+footer .in{max-width:1100px;margin:auto;padding:1.5rem 1rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer p,footer li{color:var(--muted);margin:.2rem 0}footer ul{list-style:none;padding:0;margin:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.vinyl{max-width:200px}}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
+body.calm .vinyl{animation:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="bar">
+<a class="logo" href="#inicio">Eco<span>a</span> ♪</a>
+<nav aria-label="Principal"><ul>
+<li><a href="#lancamentos">Lançamentos</a></li><li><a href="#explorar">Explorar</a></li><li><a href="#como">Como funciona</a></li>
+<li><a href="#contato">Contato</a></li><li><a href="#login">Entrar</a></li><li><a href="#acessibilidade">Acessibilidade</a></li>
+</ul></nav></div></header>
+
+<main id="conteudo">
+<section id="inicio" class="hero">
+<div><span class="tag">Beta aberto</span>
+<h1>Descubra, avalie e <em>registre</em> toda a música que te move.</h1>
+<p class="lead">A Ecoa é uma comunidade para quem vive de música: explore artistas e álbuns, dê notas, escreva resenhas e acompanhe sua jornada de escuta.</p>
+<p><a class="btn" href="#explorar">Começar a explorar</a> <a class="btn ghost" href="#login">Criar conta</a></p></div>
+<div class="vinyl" role="img" aria-label="Ilustração de um disco de vinil girando"></div>
+</section>
+
+<section id="lancamentos" aria-labelledby="t-lan">
+<h2 id="t-lan">Lançamentos em destaque</h2>
+<p class="lead">Os álbuns mais comentados da semana.</p>
+<div class="car" role="region" aria-roledescription="carrossel" aria-label="Lançamentos em destaque">
+<div id="slides" aria-live="polite"></div>
+<div class="ctl"><button class="btn ghost" id="prev" aria-label="Slide anterior">◀ Anterior</button>
+<div class="dots" id="dots"></div><span id="count" aria-hidden="true"></span>
+<button class="btn ghost" id="next" aria-label="Próximo slide">Próximo ▶</button></div></div>
+</section>
+
+<section id="explorar" aria-labelledby="t-exp">
+<h2 id="t-exp">Explorar</h2>
+<label for="q">Pesquisar</label>
+<input id="q" type="search" placeholder="Digite um nome, álbum ou gênero…" autocomplete="off">
+<div role="tablist" aria-label="Tipo de pesquisa">
+<button role="tab" id="tab-artistas" aria-selected="true" aria-controls="res" data-t="artistas">Artistas</button>
+<button role="tab" id="tab-albuns" aria-selected="false" aria-controls="res" data-t="albuns" tabindex="-1">Álbuns</button>
+<button role="tab" id="tab-generos" aria-selected="false" aria-controls="res" data-t="generos" tabindex="-1">Gêneros</button></div>
+<div id="res" role="tabpanel" aria-live="polite" class="cards"></div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+<h2 id="t-como">Como funciona</h2>
+<div class="info">
+<div class="card"><div class="ico" aria-hidden="true">🔎</div><h3>1. Descubra</h3><p>Pesquise por artistas, álbuns e gêneros e encontre novos favoritos.</p></div>
+<div class="card"><div class="ico" aria-hidden="true">⭐</div><h3>2. Avalie</h3><p>Dê notas de 1 a 5 e escreva resenhas para ajudar outros ouvintes.</p></div>
+<div class="card"><div class="ico" aria-hidden="true">📈</div><h3>3. Acompanhe</h3><p>Veja seu histórico de escuta e compartilhe suas listas com a comunidade.</p></div>
+</div></section>
+
+<section id="contato" aria-labelledby="t-con">
+<h2 id="t-con">Contato</h2><p class="lead">Dúvidas, sugestões ou parcerias? Escreva para nós.</p>
+<form id="fc" novalidate>
+<label for="cn">Nome</label><input id="cn" autocomplete="name" aria-describedby="e-cn"><p class="err" id="e-cn"></p>
+<label for="ce">E-mail</label><input id="ce" type="email" autocomplete="email" aria-describedby="e-ce"><p class="err" id="e-ce"></p>
+<label for="ca">Assunto</label><select id="ca"><option>Dúvida</option><option>Sugestão</option><option>Parceria</option></select>
+<label for="cm">Mensagem</label><textarea id="cm" rows="4" aria-describedby="e-cm"></textarea><p class="err" id="e-cm"></p>
+<button class="btn alt" type="submit">Enviar mensagem</button><p class="ok" id="ok-c" role="status"></p></form>
+</section>
+
+<section id="login" aria-labelledby="t-log">
+<h2 id="t-log">Entrar</h2><p class="lead">Acesse sua conta para salvar avaliações e listas. (Demonstração: nenhum dado é enviado.)</p>
+<form id="fl" novalidate>
+<label for="le">E-mail</label><input id="le" type="email" autocomplete="username" aria-describedby="e-le"><p class="err" id="e-le"></p>
+<label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" aria-describedby="e-lp"><p class="err" id="e-lp"></p>
+<button class="btn" type="submit">Entrar</button><p class="ok" id="ok-l" role="status"></p></form>
+</section>
+
+<section id="acessibilidade" aria-labelledby="t-ac">
+<h2 id="t-ac">Acessibilidade</h2><p class="lead">Ajuste o site às suas necessidades. Suas escolhas ficam salvas neste navegador.</p>
+<div class="acc">
+<button class="btn" id="tema" aria-pressed="false">Alternar modo claro/escuro</button>
+<button class="btn ghost" id="fm" aria-label="Diminuir fonte">A−</button>
+<button class="btn ghost" id="fr" aria-label="Fonte padrão">A</button>
+<button class="btn ghost" id="fp" aria-label="Aumentar fonte">A+</button>
+<button class="btn ghost" id="calm" aria-pressed="false">Reduzir animações</button></div>
+<p id="st" class="ok" role="status"></p>
+</section>
+</main>
+
+<footer><div class="in">
+<div><div class="logo">Eco<span>a</span> ♪</div><p>Projeto acadêmico de Desenvolvimento de Interfaces, 2026.</p></div>
+<div><h3>Navegação</h3><ul><li><a href="#explorar">Explorar</a></li><li><a href="#contato">Contato</a></li><li><a href="#acessibilidade">Acessibilidade</a></li></ul></div>
+<div><h3>Compromisso</h3><p>Design guiado pelo WCAG 2.2 (AA/AAA). Artistas e álbuns exibidos são fictícios.</p></div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=[['#5B21B6','#BE185D'],['#0F766E','#5B21B6'],['#BE185D','#7C3AED'],['#0F766E','#BE185D'],['#4C1D95','#0F766E']];
+const cv=i=>`linear-gradient(135deg,${G[i%G.length][0]},${G[i%G.length][1]})`;
+const artistas=[{n:'Lua Vermelha',g:'Dream pop',r:4.6},{n:'Maré Alta',g:'Indie rock',r:4.2},{n:'Neon Sul',g:'Synthwave',r:4.4},{n:'Coral Noturno',g:'Trip-hop',r:4.7},{n:'Vento de Março',g:'MPB',r:4.5},{n:'Duo Prisma',g:'Eletrônica',r:3.9}];
+const albuns=[{n:'Noites de Vinil',a:'Lua Vermelha',y:2026,r:4.6},{n:'Sal e Luz',a:'Maré Alta',y:2026,r:4.2},{n:'Autoestrada',a:'Neon Sul',y:2025,r:4.4},{n:'Frequência Azul',a:'Coral Noturno',y:2026,r:4.8},{n:'Casa de Vento',a:'Vento de Março',y:2025,r:4.5},{n:'Facetas',a:'Duo Prisma',y:2024,r:3.9}];
+const generos=[{n:'Dream pop',d:'Texturas etéreas e vozes suaves.',c:128},{n:'Indie rock',d:'Guitarras e espírito independente.',c:342},{n:'Synthwave',d:'Nostalgia retrô com sintetizadores.',c:97},{n:'Trip-hop',d:'Batidas lentas e atmosfera sombria.',c:76},{n:'MPB',d:'A diversidade da música popular brasileira.',c:410},{n:'Eletrônica',d:'Pistas, laboratórios e muita batida.',c:285}];
+const stars=r=>`<span class="stars" aria-label="Nota ${r.toFixed(1)} de 5">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))} ${r.toFixed(1)}/5</span>`;
+const card=(i,ico,t,l1,l2)=>`<article class="card"><div class="cover" style="background:${cv(i)}" aria-hidden="true">${ico}</div><div class="body"><h3>${t}</h3><p>${l1}</p>${l2}</div></article>`;
+const views={
+ artistas:q=>artistas.filter(x=>(x.n+x.g).toLowerCase().includes(q)).map((x,i)=>card(i,'🎤',x.n,`<span class="tag">${x.g}</span>`,stars(x.r))),
+ albuns:q=>albuns.filter(x=>(x.n+x.a).toLowerCase().includes(q)).map((x,i)=>card(i,'💿',x.n,`${x.a} · ${x.y}`,stars(x.r))),
+ generos:q=>generos.filter(x=>(x.n+x.d).toLowerCase().includes(q)).map((x,i)=>card(i,'🎧',x.n,x.d,`<span class="tag">${x.c} artistas</span>`))};
+let tab='artistas';
+function render(){const q=$('#q').value.trim().toLowerCase(),h=views[tab](q);
+ $('#res').innerHTML=h.length?h.join(''):'<p class="lead">Nenhum resultado encontrado. Tente outro termo.</p>';
+ $('#res').setAttribute('aria-labelledby','tab-'+tab)}
+$$('[role=tab]').forEach(b=>{b.onclick=()=>sel(b);b.onkeydown=e=>{const t=$$('[role=tab]'),i=t.indexOf(b);
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];sel(n);n.focus()}}});
+function sel(b){tab=b.dataset.t;$$('[role=tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});render()}
+$('#q').oninput=render;render();
+/* Carrossel */
+let cur=0;const S=albuns.slice(0,4);
+$('#slides').innerHTML=S.map((a,i)=>`<div class="slide" style="background:${cv(i)}" role="group" aria-roledescription="slide" aria-label="${i+1} de ${S.length}"><span class="tag" style="color:#fff;border-color:#fff">Novo</span><h3>${a.n}</h3><p>${a.a} · ${a.y}</p><p>${'★'.repeat(Math.round(a.r))} ${a.r.toFixed(1)}/5</p></div>`).join('');
+$('#dots').innerHTML=S.map((a,i)=>`<button aria-label="Ir para o slide ${i+1}" data-i="${i}"></button>`).join('');
+function show(i){cur=(i+S.length)%S.length;$$('.slide').forEach((s,k)=>s.classList.toggle('on',k===cur));
+ $$('#dots button').forEach((d,k)=>d.setAttribute('aria-current',k===cur));$('#count').textContent=(cur+1)+' / '+S.length}
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+$$('#dots button').forEach(d=>d.onclick=()=>show(+d.dataset.i));show(0);
+/* Formulários */
+const em=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function chk(id,ok,msg){$('#e-'+id).textContent=ok?'':msg;$('#'+id).setAttribute('aria-invalid',!ok);return ok}
+$('#fc').onsubmit=e=>{e.preventDefault();$('#ok-c').textContent='';
+ const a=chk('cn',$('#cn').value.trim().length>=2,'Informe seu nome.'),b=chk('ce',em($('#ce').value),'Informe um e-mail válido.'),c=chk('cm',$('#cm').value.trim().length>=10,'Escreva ao menos 10 caracteres.');
+ if(a&&b&&c){$('#ok-c').textContent='✔ Mensagem enviada! Responderemos em breve.';e.target.reset()}};
+$('#fl').onsubmit=e=>{e.preventDefault();$('#ok-l').textContent='';
+ const a=chk('le',em($('#le').value),'Informe um e-mail válido.'),b=chk('lp',$('#lp').value.length>=6,'A senha deve ter ao menos 6 caracteres.');
+ if(a&&b){$('#ok-l').textContent='✔ Login realizado (demonstração).';e.target.reset()}};
+/* Acessibilidade */
+let fs=100;const root=document.documentElement;
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function setTheme(t){if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+ $('#tema').setAttribute('aria-pressed',t==='light');save('ecoa-tema',t)}
+function setFs(v){fs=Math.min(150,Math.max(80,v));root.style.fontSize=fs+'%';save('ecoa-fs',fs);$('#st').textContent='Tamanho da fonte: '+fs+'%'}
+function setCalm(on){document.body.classList.toggle('calm',on);$('#calm').setAttribute('aria-pressed',on);save('ecoa-calm',on?'1':'0')}
+$('#tema').onclick=()=>{setTheme(root.getAttribute('data-theme')==='light'?'dark':'light');$('#st').textContent='Tema: '+(root.getAttribute('data-theme')==='light'?'claro':'escuro')};
+$('#fm').onclick=()=>setFs(fs-10);$('#fr').onclick=()=>setFs(100);$('#fp').onclick=()=>setFs(fs+10);
+$('#calm').onclick=()=>setCalm(!document.body.classList.contains('calm'));
+setTheme(load('ecoa-tema')||'dark');const f=parseInt(load('ecoa-fs'));if(f){fs=f;root.style.fontSize=fs+'%'}
+setCalm(load('ecoa-calm')==='1');$('#st').textContent='';
+</script>
+</body>
+</html>
