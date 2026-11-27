@@ -57,3 +57,20 @@ footer p,footer li{color:var(--muted);margin:.2rem 0}footer ul{list-style:none;p
 @media(max-width:700px){.hero{grid-template-columns:1fr}.vinyl{max-width:200px}}
 @media(prefers-reduced-motion:reduce){.vinyl{animation:none}}
 body.calm .vinyl{animation:none}
+.sm{padding:.35rem .8rem;font-size:.95rem}
+.stats{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;gap:1.6rem;flex-wrap:wrap}.stats li{color:var(--muted);max-width:9rem;line-height:1.3}.stats b{display:block;font-size:2rem;color:var(--accent)}
+.srch{display:grid;gap:.8rem;grid-template-columns:2fr 1fr}
+.slide .btn{justify-self:start;margin-top:.8rem;text-shadow:none}
+dialog{background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:16px;padding:1.2rem;width:min(520px,92vw)}
+dialog::backdrop{background:#000b}
+dialog h4{margin:1rem 0 .3rem}dialog ul,dialog ol{margin:.2rem 0;padding-left:1.4rem;color:var(--muted)}
+.dh{display:flex;gap:1rem;align-items:center}.dh .lead{margin:0}.mini{width:96px;flex:none;border-radius:12px;font-size:2rem}
+.rate{display:flex;gap:.3rem}.rate button{font-size:1.5rem;line-height:1;width:2.7rem;height:2.7rem;background:transparent;color:var(--muted);border:2px solid var(--border);border-radius:8px;cursor:pointer}
+.rate button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.acts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:.5rem 0;padding:.1rem 1rem}
+.faq summary{cursor:pointer;font-weight:700;padding:.6rem 0}.faq p{color:var(--muted);margin:.1rem 0 .8rem}
+.stat{padding:1rem;text-align:center;color:var(--muted)}.stat b{display:block;font-size:2rem;color:var(--primary)}
+#dlist ul{list-style:none;padding:0;margin:1rem 0}#dlist li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.6rem 1rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center}
+.top{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--btn);display:grid;place-items:center;text-decoration:none;font-weight:800;z-index:9}
+@media(max-width:700px){.srch{grid-template-columns:1fr}}

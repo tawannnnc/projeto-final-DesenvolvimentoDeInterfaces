@@ -5,22 +5,22 @@ const artistas=[{n:'Lua Vermelha',g:'Dream pop',r:4.6},{n:'Maré Alta',g:'Indie 
 const albuns=[{n:'Noites de Vinil',a:'Lua Vermelha',y:2026,r:4.6},{n:'Sal e Luz',a:'Maré Alta',y:2026,r:4.2},{n:'Autoestrada',a:'Neon Sul',y:2025,r:4.4},{n:'Frequência Azul',a:'Coral Noturno',y:2026,r:4.8},{n:'Casa de Vento',a:'Vento de Março',y:2025,r:4.5},{n:'Facetas',a:'Duo Prisma',y:2024,r:3.9}];
 const generos=[{n:'Dream pop',d:'Texturas etéreas e vozes suaves.',c:128},{n:'Indie rock',d:'Guitarras e espírito independente.',c:342},{n:'Synthwave',d:'Nostalgia retrô com sintetizadores.',c:97},{n:'Trip-hop',d:'Batidas lentas e atmosfera sombria.',c:76},{n:'MPB',d:'A diversidade da música popular brasileira.',c:410},{n:'Eletrônica',d:'Pistas, laboratórios e muita batida.',c:285}];
 const stars=r=>`<span class="stars" aria-label="Nota ${r.toFixed(1)} de 5">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))} ${r.toFixed(1)}/5</span>`;
-const card=(i,ico,t,l1,l2)=>`<article class="card"><div class="cover" style="background:${cv(i)}" aria-hidden="true">${ico}</div><div class="body"><h3>${t}</h3><p>${l1}</p>${l2}</div></article>`;
-const views={
- artistas:q=>artistas.filter(x=>(x.n+x.g).toLowerCase().includes(q)).map((x,i)=>card(i,'🎤',x.n,`<span class="tag">${x.g}</span>`,stars(x.r))),
- albuns:q=>albuns.filter(x=>(x.n+x.a).toLowerCase().includes(q)).map((x,i)=>card(i,'💿',x.n,`${x.a} · ${x.y}`,stars(x.r))),
- generos:q=>generos.filter(x=>(x.n+x.d).toLowerCase().includes(q)).map((x,i)=>card(i,'🎧',x.n,x.d,`<span class="tag">${x.c} artistas</span>`))};
+const card=(k,i,ico,t,l1,l2)=>`<article class="card"><div class="cover" style="background:${cv(i)}" aria-hidden="true">${ico}</div><div class="body"><h3>${t}</h3><p>${l1}</p>${l2}<p><button class="btn ghost sm" type="button" data-k="${k}" data-i="${i}" aria-label="Ver detalhes de ${t}">Ver detalhes</button></p></div></article>`;
+const lst={artistas:[artistas,x=>x.n+x.g],albuns:[albuns,x=>x.n+x.a],generos:[generos,x=>x.n+x.d]};
+const mk=(k,x,i)=>k==='artistas'?card(k,i,'🎤',x.n,`<span class="tag">${x.g}</span>`,stars(x.r)):k==='albuns'?card(k,i,'💿',x.n,`${x.a} · ${x.y}`,stars(x.r)):card(k,i,'🎧',x.n,x.d,`<span class="tag">${x.c} artistas</span>`);
 let tab='artistas';
-function render(){const q=$('#q').value.trim().toLowerCase(),h=views[tab](q);
- $('#res').innerHTML=h.length?h.join(''):'<p class="lead">Nenhum resultado encontrado. Tente outro termo.</p>';
+function render(){const q=$('#q').value.trim().toLowerCase(),[arr,txt]=lst[tab];
+ const l=arr.map((x,i)=>[x,i]).filter(([x])=>txt(x).toLowerCase().includes(q));
+ l.sort($('#ord').value==='nota'?(a,b)=>(b[0].r??b[0].c)-(a[0].r??a[0].c):(a,b)=>a[0].n.localeCompare(b[0].n,'pt'));
+ $('#res').innerHTML=l.length?l.map(([x,i])=>mk(tab,x,i)).join(''):'<p class="lead">Nenhum resultado encontrado. Tente outro termo.</p>';
  $('#res').setAttribute('aria-labelledby','tab-'+tab)}
 $$('[role=tab]').forEach(b=>{b.onclick=()=>sel(b);b.onkeydown=e=>{const t=$$('[role=tab]'),i=t.indexOf(b);
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];sel(n);n.focus()}}});
 function sel(b){tab=b.dataset.t;$$('[role=tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});render()}
-$('#q').oninput=render;render();
+$('#q').oninput=render;$('#ord').onchange=render;render();
 /* Carrossel */
 let cur=0;const S=albuns.slice(0,4);
-$('#slides').innerHTML=S.map((a,i)=>`<div class="slide" style="background:${cv(i)}" role="group" aria-roledescription="slide" aria-label="${i+1} de ${S.length}"><span class="tag" style="color:#fff;border-color:#fff">Novo</span><h3>${a.n}</h3><p>${a.a} · ${a.y}</p><p>${'★'.repeat(Math.round(a.r))} ${a.r.toFixed(1)}/5</p></div>`).join('');
+$('#slides').innerHTML=S.map((a,i)=>`<div class="slide" style="background:${cv(i)}" role="group" aria-roledescription="slide" aria-label="${i+1} de ${S.length}"><span class="tag" style="color:#fff;border-color:#fff">Novo</span><h3>${a.n}</h3><p>${a.a} · ${a.y}</p><p>${'★'.repeat(Math.round(a.r))} ${a.r.toFixed(1)}/5</p><button class="btn sm" type="button" data-k="albuns" data-i="${i}">Ver detalhes</button></div>`).join('');
 $('#dots').innerHTML=S.map((a,i)=>`<button aria-label="Ir para o slide ${i+1}" data-i="${i}"></button>`).join('');
 function show(i){cur=(i+S.length)%S.length;$$('.slide').forEach((s,k)=>s.classList.toggle('on',k===cur));
  $$('#dots button').forEach((d,k)=>d.setAttribute('aria-current',k===cur));$('#count').textContent=(cur+1)+' / '+S.length}
@@ -47,3 +47,31 @@ $('#fm').onclick=()=>setFs(fs-10);$('#fr').onclick=()=>setFs(100);$('#fp').oncli
 $('#calm').onclick=()=>setCalm(!document.body.classList.contains('calm'));
 setTheme(load('ecoa-tema')||'dark');const f=parseInt(load('ecoa-fs'));if(f){fs=f;root.style.fontSize=fs+'%'}
 setCalm(load('ecoa-calm')==='1');$('#st').textContent='';
+/* Detalhes, avaliações e diário */
+const DB={artistas,albuns,generos},dlg=$('#dlg'),TIPO={artistas:'Artista',albuns:'Álbum',generos:'Gênero'};
+const bio={'Lua Vermelha':'Quarteto de dream pop conhecido por vozes etéreas e sintetizadores nebulosos.','Maré Alta':'Banda de indie rock litorânea, de guitarras brilhantes e letras sobre partidas e retornos.','Neon Sul':'Projeto de synthwave com baterias eletrônicas, baixos pulsantes e estética de estrada à noite.','Coral Noturno':'Dupla de trip-hop com batidas lentas, vozes sussurradas e atmosfera cinematográfica.','Vento de Março':'Cantora e compositora de MPB, com violão delicado e influências de samba e bossa.','Duo Prisma':'Dupla de música eletrônica que mistura pistas de dança e experimentos sonoros.'};
+const faixas={'Noites de Vinil':['Neblina','Disco Riscado','Luz de Mesa','Eco no Corredor'],'Sal e Luz':['Maré Cheia','Faróis','Areia nos Bolsos','Volta Pra Casa'],'Autoestrada':['Faixa Rápida','Pôr do Sol 88','Néon e Chuva','Última Saída'],'Frequência Azul':['Sinal','Onda Curta','Madrugada em Fase','Silêncio Branco'],'Casa de Vento':['Janela Aberta','Varal','Domingo de Chuva','Canto da Sala'],'Facetas':['Prisma','Cristal','Refração','Luz Dividida']};
+let av={},cd=null;try{av=JSON.parse(load('ecoa-av')||'{}')}catch(e){}
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+function openD(k,i){const x=DB[k][i];cd={k,id:k+':'+x.n};
+ $('#dc').style.background=cv(i);$('#dc').textContent={artistas:'🎤',albuns:'💿',generos:'🎧'}[k];$('#dt').textContent=x.n;
+ let sub,body,list;
+ if(k==='artistas'){sub=x.g;body=bio[x.n];list='<h4>Álbuns</h4>'+li(albuns.filter(a=>a.a===x.n).map(a=>`${a.n} (${a.y})`))}
+ else if(k==='albuns'){sub=x.a+' · '+x.y;body='Nota média da comunidade: '+x.r.toFixed(1).replace('.',',')+'/5.';list='<h4>Faixas</h4><ol>'+faixas[x.n].map(f=>`<li>${f}</li>`).join('')+'</ol>'}
+ else{sub=x.c+' artistas';body=x.d;list='<h4>Artistas</h4>'+li(artistas.filter(a=>a.g===x.n).map(a=>a.n))}
+ $('#ds').textContent=sub;$('#db').textContent=body;$('#dl').innerHTML=list;$('#dr').hidden=k==='generos';paint();dlg.showModal()}
+function paint(){const r=av[cd.id]||{};
+ $$('#stars button').forEach((b,n)=>b.setAttribute('aria-pressed',n<(r.n||0)));
+ $('#sn').textContent=r.n?'Sua nota: '+r.n+'/5':'Você ainda não avaliou.';
+ $('#fav').setAttribute('aria-pressed',!!r.f);$('#fav').textContent=r.f?'♥ Favorito':'♡ Favoritar'}
+function upd(f){const r=av[cd.id]=av[cd.id]||{};f(r);if(!r.n&&!r.f)delete av[cd.id];save('ecoa-av',JSON.stringify(av));paint();diario()}
+$$('#stars button').forEach((b,n)=>b.onclick=()=>upd(r=>r.n=r.n===n+1?0:n+1));
+$('#fav').onclick=()=>upd(r=>r.f=!r.f);$('#cls').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)openD(b.dataset.k,+b.dataset.i)});
+function diario(){const e=Object.entries(av),n=e.filter(([,r])=>r.n),f=e.filter(([,r])=>r.f);
+ $('#d-av').textContent=n.length;$('#d-fv').textContent=f.length;
+ $('#d-md').textContent=n.length?(n.reduce((s,[,r])=>s+r.n,0)/n.length).toFixed(1).replace('.',','):'–';
+ $('#dlist').innerHTML=e.length?'<ul>'+e.map(([id,r])=>{const[k,nm]=id.split(':');return `<li><strong>${nm}</strong><span class="tag">${TIPO[k]}</span>${r.n?`<span class="stars">${'★'.repeat(r.n)}${'☆'.repeat(5-r.n)} ${r.n}/5</span>`:''}${r.f?'<span class="stars" aria-label="Favorito">♥ Favorito</span>':''}</li>`}).join('')+'</ul>':'<p class="lead">Seu diário está vazio. Abra um item em “Explorar” e dê sua primeira nota.</p>'}
+$('#limpar').onclick=()=>{av={};save('ecoa-av','{}');diario()};
+$('#tema2').onclick=()=>$('#tema').click();diario();

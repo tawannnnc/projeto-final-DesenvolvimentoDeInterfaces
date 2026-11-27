@@ -11,16 +11,17 @@
 <header><div class="bar">
 <a class="logo" href="#inicio">Eco<span>a</span> ♪</a>
 <nav aria-label="Principal"><ul>
-<li><a href="#lancamentos">Lançamentos</a></li><li><a href="#explorar">Explorar</a></li><li><a href="#como">Como funciona</a></li>
+<li><a href="#lancamentos">Lançamentos</a></li><li><a href="#explorar">Explorar</a></li><li><a href="#diario">Meu diário</a></li><li><a href="#como">Como funciona</a></li><li><a href="#faq">FAQ</a></li>
 <li><a href="#contato">Contato</a></li><li><a href="#login">Entrar</a></li><li><a href="#acessibilidade">Acessibilidade</a></li>
-</ul></nav></div></header>
+</ul></nav><button class="btn ghost sm" id="tema2" type="button" aria-label="Alternar tema claro ou escuro">◐ Tema</button></div></header>
 
 <main id="conteudo">
 <section id="inicio" class="hero">
 <div><span class="tag">Beta aberto</span>
 <h1>Descubra, avalie e <em>registre</em> toda a música que te move.</h1>
 <p class="lead">A Ecoa é uma comunidade para quem vive de música: explore artistas e álbuns, dê notas, escreva resenhas e acompanhe sua jornada de escuta.</p>
-<p><a class="btn" href="#explorar">Começar a explorar</a> <a class="btn ghost" href="#login">Criar conta</a></p></div>
+<p><a class="btn" href="#explorar">Começar a explorar</a> <a class="btn ghost" href="#login">Criar conta</a></p>
+<ul class="stats" aria-label="Números da plataforma"><li><b>6</b>artistas</li><li><b>6</b>álbuns</li><li><b>6</b>gêneros</li><li><b>5</b>recursos de acessibilidade</li></ul></div>
 <div class="vinyl" role="img" aria-label="Ilustração de um disco de vinil girando"></div>
 </section>
 
@@ -36,13 +37,20 @@
 
 <section id="explorar" aria-labelledby="t-exp">
 <h2 id="t-exp">Explorar</h2>
-<label for="q">Pesquisar</label>
-<input id="q" type="search" placeholder="Digite um nome, álbum ou gênero…" autocomplete="off">
+<div class="srch"><div><label for="q">Pesquisar</label>
+<input id="q" type="search" placeholder="Digite um nome, álbum ou gênero…" autocomplete="off"></div>
+<div><label for="ord">Ordenar por</label><select id="ord"><option value="nome">Nome (A–Z)</option><option value="nota">Maior nota ou popularidade</option></select></div></div>
 <div role="tablist" aria-label="Tipo de pesquisa">
 <button role="tab" id="tab-artistas" aria-selected="true" aria-controls="res" data-t="artistas">Artistas</button>
 <button role="tab" id="tab-albuns" aria-selected="false" aria-controls="res" data-t="albuns" tabindex="-1">Álbuns</button>
 <button role="tab" id="tab-generos" aria-selected="false" aria-controls="res" data-t="generos" tabindex="-1">Gêneros</button></div>
 <div id="res" role="tabpanel" aria-live="polite" class="cards"></div>
+</section>
+
+<section id="diario" aria-labelledby="t-di">
+<h2 id="t-di">Meu diário musical</h2><p class="lead">Suas avaliações e favoritos ficam salvos neste navegador. Abra um item em “Explorar” para avaliar.</p>
+<div class="info"><div class="card stat"><b id="d-av">0</b>avaliações</div><div class="card stat"><b id="d-md">–</b>nota média</div><div class="card stat"><b id="d-fv">0</b>favoritos</div></div>
+<div id="dlist" aria-live="polite"></div><p><button class="btn ghost sm" id="limpar" type="button">Limpar diário</button></p>
 </section>
 
 <section id="como" aria-labelledby="t-como">
@@ -51,6 +59,16 @@
 <div class="card"><div class="ico" aria-hidden="true">🔎</div><h3>1. Descubra</h3><p>Pesquise por artistas, álbuns e gêneros e encontre novos favoritos.</p></div>
 <div class="card"><div class="ico" aria-hidden="true">⭐</div><h3>2. Avalie</h3><p>Dê notas de 1 a 5 e escreva resenhas para ajudar outros ouvintes.</p></div>
 <div class="card"><div class="ico" aria-hidden="true">📈</div><h3>3. Acompanhe</h3><p>Veja seu histórico de escuta e compartilhe suas listas com a comunidade.</p></div>
+</div></section>
+
+<section id="faq" aria-labelledby="t-faq">
+<h2 id="t-faq">Perguntas frequentes</h2>
+<div class="faq">
+<details><summary>Preciso de conta para usar a Ecoa?</summary><p>Não. Você pode explorar, avaliar e favoritar sem conta. O login serve para salvar seus dados entre dispositivos em uma versão completa.</p></details>
+<details><summary>Onde ficam salvas as minhas avaliações?</summary><p>Ficam no seu próprio navegador (localStorage). Nada é enviado a servidores, e você pode apagar tudo em “Limpar diário”.</p></details>
+<details><summary>Como avalio um álbum ou artista?</summary><p>Em “Explorar”, clique em “Ver detalhes” e escolha de 1 a 5 estrelas. Clicar na mesma nota remove a avaliação.</p></details>
+<details><summary>O site é acessível?</summary><p>Ele segue o WCAG 2.2 (nível AA), com navegação por teclado, foco visível, modo escuro e claro e ajuste do tamanho da fonte.</p></details>
+<details><summary>Os artistas e álbuns são reais?</summary><p>Não. Todo o conteúdo é fictício e serve para demonstrar a interface.</p></details>
 </div></section>
 
 <section id="contato" aria-labelledby="t-con">
@@ -83,9 +101,14 @@
 </section>
 </main>
 
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div class="cover mini" id="dc" aria-hidden="true"></div><div><h3 id="dt"></h3><p id="ds" class="lead"></p></div></div>
+<p id="db"></p><div id="dl"></div>
+<div id="dr"><h4>Sua avaliação</h4><div class="rate" id="stars" role="group" aria-label="Dar nota de 1 a 5"><button type="button" aria-label="1 estrela" aria-pressed="false">★</button><button type="button" aria-label="2 estrelas" aria-pressed="false">★</button><button type="button" aria-label="3 estrelas" aria-pressed="false">★</button><button type="button" aria-label="4 estrelas" aria-pressed="false">★</button><button type="button" aria-label="5 estrelas" aria-pressed="false">★</button></div><p id="sn" role="status"></p></div>
+<div class="acts"><button class="btn alt" id="fav" type="button" aria-pressed="false">♡ Favoritar</button><button class="btn ghost" id="cls" type="button">Fechar</button></div></dialog>
+<a class="top" href="#inicio" aria-label="Voltar ao topo">↑</a>
 <footer><div class="in">
 <div><div class="logo">Eco<span>a</span> ♪</div><p>Projeto acadêmico de Desenvolvimento de Interfaces, 2026.</p></div>
-<div><h3>Navegação</h3><ul><li><a href="#explorar">Explorar</a></li><li><a href="#contato">Contato</a></li><li><a href="#acessibilidade">Acessibilidade</a></li></ul></div>
+<div><h3>Navegação</h3><ul><li><a href="#explorar">Explorar</a></li><li><a href="#contato">Contato</a></li><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#acessibilidade">Acessibilidade</a></li></ul></div>
 <div><h3>Compromisso</h3><p>Design guiado pelo WCAG 2.2 (AA/AAA). Artistas e álbuns exibidos são fictícios.</p></div>
 </div></footer>
 
