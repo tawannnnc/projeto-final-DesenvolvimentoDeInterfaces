@@ -4,13 +4,16 @@ const cv=i=>`linear-gradient(135deg,${G[i%G.length][0]},${G[i%G.length][1]})`;
 const artistas=[{n:'Lua Vermelha',g:'Dream pop',r:4.6},{n:'Maré Alta',g:'Indie rock',r:4.2},{n:'Neon Sul',g:'Synthwave',r:4.4},{n:'Coral Noturno',g:'Trip-hop',r:4.7},{n:'Vento de Março',g:'MPB',r:4.5},{n:'Duo Prisma',g:'Eletrônica',r:3.9}];
 const albuns=[{n:'Noites de Vinil',a:'Lua Vermelha',y:2026,r:4.6},{n:'Sal e Luz',a:'Maré Alta',y:2026,r:4.2},{n:'Autoestrada',a:'Neon Sul',y:2025,r:4.4},{n:'Frequência Azul',a:'Coral Noturno',y:2026,r:4.8},{n:'Casa de Vento',a:'Vento de Março',y:2025,r:4.5},{n:'Facetas',a:'Duo Prisma',y:2024,r:3.9}];
 const generos=[{n:'Dream pop',d:'Texturas etéreas e vozes suaves.',c:128},{n:'Indie rock',d:'Guitarras e espírito independente.',c:342},{n:'Synthwave',d:'Nostalgia retrô com sintetizadores.',c:97},{n:'Trip-hop',d:'Batidas lentas e atmosfera sombria.',c:76},{n:'MPB',d:'A diversidade da música popular brasileira.',c:410},{n:'Eletrônica',d:'Pistas, laboratórios e muita batida.',c:285}];
+artistas.push({n:'Aurora Fria',g:'Dream pop',r:4.3},{n:'Rua dos Cobres',g:'Indie rock',r:4.1},{n:'Pulso 84',g:'Synthwave',r:4.0},{n:'Fumaça Azul',g:'Trip-hop',r:4.5},{n:'Rio Adentro',g:'MPB',r:4.4},{n:'Voltagem',g:'Eletrônica',r:4.2});
+albuns.push({n:'Gelo e Seda',a:'Aurora Fria',y:2025,r:4.3},{n:'Cobre',a:'Rua dos Cobres',y:2026,r:4.1},{n:'Circuito Aberto',a:'Pulso 84',y:2024,r:4.0},{n:'Nuvem de Vidro',a:'Fumaça Azul',y:2025,r:4.6},{n:'Leito do Rio',a:'Rio Adentro',y:2026,r:4.4},{n:'Alta Tensão',a:'Voltagem',y:2025,r:4.2});
 const stars=r=>`<span class="stars" aria-label="Nota ${r.toFixed(1)} de 5">${'★'.repeat(Math.round(r))}${'☆'.repeat(5-Math.round(r))} ${r.toFixed(1)}/5</span>`;
 const card=(k,i,ico,t,l1,l2)=>`<article class="card"><div class="cover" style="background:${cv(i)}" aria-hidden="true">${ico}</div><div class="body"><h3>${t}</h3><p>${l1}</p>${l2}<p><button class="btn ghost sm" type="button" data-k="${k}" data-i="${i}" aria-label="Ver detalhes de ${t}">Ver detalhes</button></p></div></article>`;
+let gf='';function genOf(k,x){return k==='artistas'?x.g:k==='albuns'?(artistas.find(a=>a.n===x.a)||{}).g:x.n}
 const lst={artistas:[artistas,x=>x.n+x.g],albuns:[albuns,x=>x.n+x.a],generos:[generos,x=>x.n+x.d]};
 const mk=(k,x,i)=>k==='artistas'?card(k,i,'🎤',x.n,`<span class="tag">${x.g}</span>`,stars(x.r)):k==='albuns'?card(k,i,'💿',x.n,`${x.a} · ${x.y}`,stars(x.r)):card(k,i,'🎧',x.n,x.d,`<span class="tag">${x.c} artistas</span>`);
 let tab='artistas';
 function render(){const q=$('#q').value.trim().toLowerCase(),[arr,txt]=lst[tab];
- const l=arr.map((x,i)=>[x,i]).filter(([x])=>txt(x).toLowerCase().includes(q));
+ const l=arr.map((x,i)=>[x,i]).filter(([x])=>txt(x).toLowerCase().includes(q)).filter(([x])=>!gf||genOf(tab,x)===gf);
  l.sort($('#ord').value==='nota'?(a,b)=>(b[0].r??b[0].c)-(a[0].r??a[0].c):(a,b)=>a[0].n.localeCompare(b[0].n,'pt'));
  $('#res').innerHTML=l.length?l.map(([x,i])=>mk(tab,x,i)).join(''):'<p class="lead">Nenhum resultado encontrado. Tente outro termo.</p>';
  $('#res').setAttribute('aria-labelledby','tab-'+tab)}
@@ -76,8 +79,8 @@ function diario(){const e=Object.entries(av);stats(e);const n=e.filter(([,r])=>r
 $('#limpar').onclick=()=>{av={};save('ecoa-av','{}');diario()};
 $('#tema2').onclick=()=>$('#tema').click();diario();
 /* Cadastro: abas Entrar / Criar conta */
-function auth(id){['fl','fcad'].forEach(f=>$('#'+f).hidden=f!==id);
- $$('#login [role=tab]').forEach(t=>{const on=t.dataset.a===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1})}
+function auth(id){['fl','fcad','frec'].forEach(f=>$('#'+f).hidden=f!==id);
+ $$('#login [role=tab]').forEach(t=>{const on=t.dataset.a===id;t.setAttribute('aria-selected',on);t.tabIndex=on||(id==='frec'&&t.dataset.a==='fl')?0:-1})}
 $$('#login [role=tab]').forEach(t=>{t.onclick=()=>auth(t.dataset.a);
  t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=$$('#login [role=tab]').find(x=>x!==t);auth(o.dataset.a);o.focus()}}});
 $('#hero-cad').onclick=()=>auth('fcad');
@@ -111,3 +114,24 @@ $('#play').onclick=()=>{ac?stopP():playP(cd.id)};dlg.addEventListener('close',st
 let prevT='dark';
 $('#hc').onclick=()=>{const on=root.getAttribute('data-theme')==='contrast';if(!on)prevT=root.getAttribute('data-theme')==='light'?'light':'dark';
  setTheme(on?prevT:'contrast');$('#st').textContent=on?'Alto contraste desativado.':'Alto contraste ativado.'};
+/* Rodada 2: mais conteúdo, filtros, Top 5, atalhos e avisos */
+Object.assign(bio,{'Aurora Fria':'Trio de dream pop do sul, com camadas de guitarra e vozes que lembram manhãs de inverno.','Rua dos Cobres':'Banda de indie rock urbana, de riffs diretos e letras sobre a rotina da cidade.','Pulso 84':'Produtor solo de synthwave, apaixonado por trilhas de filmes e fliperamas dos anos 80.','Fumaça Azul':'Coletivo de trip-hop com baixos profundos, samples e clima de madrugada.','Rio Adentro':'Grupo de MPB que mistura violões, percussão e histórias do interior.','Voltagem':'Dupla de eletrônica voltada para a pista, com batidas fortes e sintetizadores brilhantes.'});
+Object.assign(faixas,{'Gelo e Seda':['Manhã de Vidro','Respiração','Seda Branca','Névoa Lenta'],'Cobre':['Esquina 12','Ponto de Ônibus','Fio Desencapado','Luz de Neon'],'Circuito Aberto':['Fliperama','Pixel Rosa','Autopista Noturna','Fim de Fase'],'Nuvem de Vidro':['Fumaça','Teto de Vidro','Hora Azul','Sem Pressa'],'Leito do Rio':['Barranco','Pedra Lisa','Canto das Águas','Foz'],'Alta Tensão':['Descarga','Pista Cheia','Corrente','Bateria Cheia']});
+$('#n1').textContent=artistas.length;$('#n2').textContent=albuns.length;$('#n3').textContent=generos.length;
+$('#chips').innerHTML=['Todos',...generos.map(g=>g.n)].map((n,i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-g="${i?n:''}">${n}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gf=b.dataset.g;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+function rank(){$('#rank').innerHTML=albuns.map((a,i)=>[a,i]).sort((x,y)=>y[0].r-x[0].r).slice(0,5).map(([a,i],p)=>`<li><span class="rkn">${p+1}º</span><span class="rkc" style="background:${cv(i)}" aria-hidden="true"></span><div class="rkt"><strong>${a.n}</strong><p>${a.a} · ${a.y}</p></div>${stars(a.r)}<button class="btn ghost sm" type="button" data-k="albuns" data-i="${i}" aria-label="Ver detalhes de ${a.n}">Ver detalhes</button></li>`).join('')}rank();
+$('#rand').onclick=()=>openD('albuns',Math.floor(Math.random()*albuns.length));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').scrollIntoView({block:'center'});$('#q').focus()}});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover()}catch(e){}try{t.showPopover()}catch(e){return}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},2600)}
+$$('#stars button').forEach((b,n)=>b.onclick=()=>{upd(r=>r.n=r.n===n+1?0:n+1);toast((av[cd.id]||{}).n?'Nota '+av[cd.id].n+'/5 salva':'Nota removida')});
+$('#fav').onclick=()=>{upd(r=>r.f=!r.f);toast((av[cd.id]||{}).f?'♥ Adicionado aos favoritos':'Removido dos favoritos')};
+$('#svr').onclick=()=>{upd(r=>r.t=$('#rv').value.trim());const t=$('#rv').value.trim();$('#sn').textContent=t?'Resenha salva.':'Resenha removida.';toast(t?'Resenha salva':'Resenha removida')};
+$('#limpar').onclick=()=>{av={};save('ecoa-av','{}');diario();toast('Diário limpo')};
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.08});
+ $$('main > section:not(#inicio)').forEach(s=>{s.classList.add('fade');io.observe(s)})}
+/* Recuperação de senha */
+$('#esq').onclick=()=>{auth('frec');$('#ok-f').textContent='';$('#e-fe').textContent='';$('#fe').value=$('#le').value;$('#fe').focus()};
+$('#vlt').onclick=()=>{auth('fl');$('#le').focus()};
+$('#frec').onsubmit=e=>{e.preventDefault();$('#ok-f').textContent='';
+ if(chk('fe',em($('#fe').value),'Informe um e-mail válido.')){$('#ok-f').textContent='✔ Se existir uma conta com este e-mail, enviamos um link de recuperação. Confira também a caixa de spam. (Demonstração: nenhum e-mail foi enviado.)';toast('Link de recuperação solicitado')}};

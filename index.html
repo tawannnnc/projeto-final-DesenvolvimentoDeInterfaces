@@ -17,11 +17,11 @@
 
 <main id="conteudo">
 <section id="inicio" class="hero">
-<div><span class="tag">Beta aberto</span>
+<div><span class="tag">Beta aberto</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 <h1>Descubra, avalie e <em>registre</em> toda a música que te move.</h1>
 <p class="lead">A Ecoa é uma comunidade para quem vive de música: explore artistas e álbuns, dê notas, escreva resenhas e acompanhe sua jornada de escuta.</p>
-<p><a class="btn" href="#explorar">Começar a explorar</a> <a class="btn ghost" id="hero-cad" href="#login">Criar conta</a></p>
-<ul class="stats" aria-label="Números da plataforma"><li><b>6</b>artistas</li><li><b>6</b>álbuns</li><li><b>6</b>gêneros</li><li><b>5</b>recursos de acessibilidade</li></ul></div>
+<p><a class="btn" href="#explorar">Começar a explorar</a> <a class="btn ghost" id="hero-cad" href="#login">Criar conta</a> <button class="btn ghost" id="rand" type="button">🎲 Surpreenda-me</button></p>
+<ul class="stats" aria-label="Números da plataforma"><li><b id="n1">12</b>artistas</li><li><b id="n2">12</b>álbuns</li><li><b id="n3">6</b>gêneros</li><li><b>4</b>ajustes de acessibilidade</li></ul></div>
 <div class="vinyl" role="img" aria-label="Ilustração de um disco de vinil girando"></div>
 </section>
 
@@ -35,11 +35,16 @@
 <button class="btn ghost" id="next" aria-label="Próximo slide">Próximo ▶</button></div></div>
 </section>
 
+<section id="top5" aria-labelledby="t-top">
+<h2 id="t-top">Top 5 da semana</h2><p class="lead">Os álbuns mais bem avaliados pela comunidade.</p><ol class="rank" id="rank"></ol>
+</section>
+
 <section id="explorar" aria-labelledby="t-exp">
 <h2 id="t-exp">Explorar</h2>
-<div class="srch"><div><label for="q">Pesquisar</label>
+<div class="srch"><div><label for="q">Pesquisar <span class="hint">(atalho: tecla /)</span></label>
 <input id="q" type="search" placeholder="Digite um nome, álbum ou gênero…" autocomplete="off"></div>
 <div><label for="ord">Ordenar por</label><select id="ord"><option value="nome">Nome (A–Z)</option><option value="nota">Maior nota ou popularidade</option></select></div></div>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por gênero"></div>
 <div role="tablist" aria-label="Tipo de pesquisa">
 <button role="tab" id="tab-artistas" aria-selected="true" aria-controls="res" data-t="artistas">Artistas</button>
 <button role="tab" id="tab-albuns" aria-selected="false" aria-controls="res" data-t="albuns" tabindex="-1">Álbuns</button>
@@ -68,6 +73,7 @@
 <details><summary>Onde ficam salvas as minhas avaliações?</summary><p>Ficam no seu próprio navegador (localStorage). Nada é enviado a servidores, e você pode apagar tudo em “Limpar diário”.</p></details>
 <details><summary>Como avalio um álbum ou artista?</summary><p>Em “Explorar”, clique em “Ver detalhes” e escolha de 1 a 5 estrelas. Clicar na mesma nota remove a avaliação.</p></details>
 <details><summary>O site é acessível?</summary><p>Ele segue o WCAG 2.2 (nível AA), com navegação por teclado, foco visível, modo escuro e claro e ajuste do tamanho da fonte.</p></details>
+<details><summary>Esqueci minha senha. E agora?</summary><p>Na aba “Entrar”, clique em “Esqueceu a senha?”, informe seu e-mail e siga o link de recuperação. Como a Ecoa é uma demonstração, nenhum e-mail é enviado de verdade.</p></details>
 <details><summary>Os artistas e álbuns são reais?</summary><p>Não. Todo o conteúdo é fictício e serve para demonstrar a interface.</p></details>
 </div></section>
 
@@ -89,6 +95,7 @@
 <form id="fl" role="tabpanel" aria-labelledby="tab-ent" novalidate>
 <label for="le">E-mail</label><input id="le" type="email" autocomplete="username" aria-describedby="e-le"><p class="err" id="e-le"></p>
 <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" aria-describedby="e-lp"><p class="err" id="e-lp"></p>
+<p><button class="lnk" id="esq" type="button">Esqueceu a senha?</button></p>
 <button class="btn" type="submit">Entrar</button><p class="ok" id="ok-l" role="status"></p></form>
 <form id="fcad" role="tabpanel" aria-labelledby="tab-cad" novalidate hidden>
 <label for="rn">Nome</label><input id="rn" autocomplete="name" aria-describedby="e-rn"><p class="err" id="e-rn"></p>
@@ -98,6 +105,11 @@
 <label class="chk" for="vs"><input id="vs" type="checkbox"> Mostrar senhas</label>
 <label class="chk" for="rt"><input id="rt" type="checkbox" aria-describedby="e-rt"> Li e aceito os termos de uso (demonstração).</label><p class="err" id="e-rt"></p>
 <button class="btn alt" type="submit">Criar conta</button><p class="ok" id="ok-r" role="status"></p></form>
+<form id="frec" aria-labelledby="t-rec" novalidate hidden>
+<h3 id="t-rec">Recuperar senha</h3><p class="lead">Informe o e-mail da sua conta e enviaremos um link para você criar uma nova senha.</p>
+<label for="fe">E-mail</label><input id="fe" type="email" autocomplete="email" aria-describedby="e-fe"><p class="err" id="e-fe"></p>
+<button class="btn" type="submit">Enviar link de recuperação</button> <button class="btn ghost" id="vlt" type="button">Voltar para entrar</button>
+<p class="ok" id="ok-f" role="status"></p></form>
 </section>
 
 <section id="acessibilidade" aria-labelledby="t-ac">
@@ -120,6 +132,7 @@
 <div id="pl"><button class="btn sm" id="play" type="button" aria-pressed="false">▶ Ouvir prévia</button><progress id="pg" value="0" max="100" aria-label="Progresso da prévia"></progress><span id="pt" class="hint"></span></div>
 <div class="acts"><button class="btn alt" id="fav" type="button" aria-pressed="false">♡ Favoritar</button><button class="btn ghost" id="cls" type="button">Fechar</button></div></dialog>
 <a class="top" href="#inicio" aria-label="Voltar ao topo">↑</a>
+<div id="toast" class="toast" popover="manual" role="status"></div>
 <footer><div class="in">
 <div><div class="logo">Eco<span>a</span> ♪</div><p>Projeto acadêmico de Desenvolvimento de Interfaces, 2026.</p></div>
 <div><h3>Navegação</h3><ul><li><a href="#explorar">Explorar</a></li><li><a href="#contato">Contato</a></li><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#acessibilidade">Acessibilidade</a></li></ul></div>
